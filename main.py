@@ -22,6 +22,9 @@ def main(argv):
     if not 1 <= len(LETTER) <= 500:
         print("error: letter must be 1-500 characters", file=sys.stderr)
         return 1
+    if not LETTER.strip():
+        print("error: letter must not be only white space", file=sys.stderr)
+        return 1
     out = Path(argv[1] if len(argv) > 1 else DEFAULT_OUTPUT)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_bytes(LETTER.encode("utf-8"))
